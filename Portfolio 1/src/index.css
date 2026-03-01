@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Futuristic Theme (Dark) Colors */
+  --futuristic-bg: #030303;
+  --futuristic-card-bg: rgba(15, 15, 20, 0.7);
+  --futuristic-primary: #00e5ff;
+  --futuristic-secondary: #8a2be2;
+  --futuristic-cyan: #00c3ff;
+  --futuristic-text: #e0e0e0;
+  --futuristic-text-dim: #a0a0a0;
+  --futuristic-border: rgba(0, 229, 255, 0.2);
+  --futuristic-glow: 0 0 20px rgba(0, 229, 255, 0.4);
+
+  /* Professional Theme (Light) Colors */
+  --professional-bg: #ffffff;
+  --professional-card-bg: #f8fafc;
+  --professional-primary: #0a66c2;
+  --professional-secondary: #0077b5;
+  --professional-text: #1e293b;
+  --professional-text-dim: #64748b;
+  --professional-border: #e2e8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body[data-theme='futuristic'] {
+  background-color: var(--futuristic-bg);
+  color: var(--futuristic-text);
+  font-family: 'Outfit', sans-serif;
+}
+
+body[data-theme='professional'] {
+  background-color: var(--professional-bg);
+  color: var(--professional-text);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.futuristic-glass {
+  background: var(--futuristic-card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--futuristic-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+/* Glowing Animations */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseSlow {
+
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 4s ease-in-out infinite;
+}
+
+.glowing-btn {
+  animation: glowPulse 2s infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--futuristic-primary);
+  border-radius: 10px;
+}
+
+[data-theme='professional'] ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+[data-theme='professional'] ::-webkit-scrollbar-thumb {
+  background: var(--professional-primary);
+}
+
+/* Custom Gradients */
+.gradient-text {
+  background: linear-gradient(90deg, #00e5ff, #8a2be2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.professional-gradient-text {
+  background: linear-gradient(90deg, #0a66c2, #0077b5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Selection */
+::selection {
+  background: var(--futuristic-primary);
+  color: #000;
+}
+
+[data-theme='professional'] ::selection {
+  background: var(--professional-primary);
+  color: #fff;
+}
